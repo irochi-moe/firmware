@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo65 Core Plus 개선 펌웨어 정보 · 다운로드 · v1.0.5-irochi</title>
+<style>
+:root{color-scheme:light dark;--muted:light-dark(#565e69,#b3bbc5);--line:light-dark(#dfe3e8,#3a4048);--accent:light-dark(#00675f,#78dfcb)}
+body{max-width:40rem;margin:0 auto;padding:clamp(2rem,7vw,4rem) 1.25rem 3rem;background:light-dark(#fff,#17191c);color:light-dark(#1c2229,#edf0f4);font:1rem/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+h1,h2,p{margin:0}
+h1{margin:.35rem 0 .75rem;font-size:clamp(1.65rem,5vw,2.1rem);line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
+h2{margin:2rem 0 .65rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:1.25rem}
+ul,ol{margin:0;padding-left:1.3rem}
+ol li{margin:.95rem 0;padding-left:.25rem}
+ol strong{display:block}
+ol li::marker{font-weight:650}
+li{margin:.55rem 0}
+li::marker,.version{color:var(--accent)}
+.version{font-weight:650;font-size:.95rem}
+.note{margin-top:1.5rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:light-dark(#f0f8f6,#1c2d2b)}
+.note strong{display:block}
+aside{color:var(--muted);font-size:.95rem}
+aside h2{font-size:1.05rem}
+small{display:block;margin-top:.2rem;color:var(--muted);font-size:.92rem}
+kbd,code{font:600 .92em system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:1.2rem 0 1rem;font-size:.94rem}
+nav a{padding:.25rem 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent);border-color:currentColor}
+nav a[aria-current]{font-weight:700}
+a{color:var(--accent);text-underline-offset:.2em}
+.download{display:inline-block;margin:1.6rem 0 .6rem;padding:.6rem 1rem;background:var(--accent);color:light-dark(white,#10231e);text-decoration:none;border-radius:.35rem;font-weight:650}
+.download:hover{text-decoration:underline}
+.hash{display:block;margin-top:.65rem;font: .85rem/1.6 monospace;overflow-wrap:anywhere}
+details{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
+summary{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <p class="version">v1.0.5-irochi</p>
+ <h1>Neo65 Core Plus 개선 펌웨어 정보</h1>
+ <p>Neo65 Core Plus · QMK / VIA</p>
+<nav aria-label="문서 선택">
+ <a href="CHANGES.html">요약</a>
+ <a href="CHANGES_DETAIL.html">상세</a>
+ <a href="DOWNLOAD.html" aria-current="page">다운로드</a>
+ <a style="margin-left:auto" href="../index.html">기기 목록</a>
+</nav>
+</header>
+
+<div class="note">
+ <strong>이 버전으로 업데이트하면 VIA 키 배열이 초기화됩니다.</strong>
+ 키 배열과 매크로의 백업·복원은 선택 사항입니다. 업데이트 중에는 USB 케이블을 분리하지 마세요.
+</div>
+<a class="download" href="neo65_core_plus_v1.0.5_irochi.zip" download>ZIP 다운로드 · 34.9 KB</a>
+<small>neo65_core_plus_v1.0.5_irochi.zip</small>
+<details>
+ <summary>파일 검증용 SHA-256</summary>
+ <code class="hash">ab6bce70c09d726993bf3293cb91d3bd55d786b571a4cdf5450b27a3f3b7ac4d</code>
+ <a href="neo65_core_plus_v1.0.5_irochi.zip.sha256" download>체크섬 저장</a>
+</details>
+
+<h2>플래싱 방법 · USB 연결</h2>
+<ol>
+ <li><strong>모델과 파일을 확인하세요.</strong>
+ Neo65 Core Plus용 ZIP을 풀고 제조사 업데이트 도구를 별도로 준비하세요.</li>
+ <li><strong>키 배열과 매크로 백업(선택)</strong>
+ 기존 설정을 유지하려면 VIA의 <b>Save + Load</b>에서 현재 설정을 저장하세요. 기본 배열을 사용할 경우 이 단계를 건너뛰세요.</li>
+ <li><strong>키보드 전원을 완전히 끄세요.</strong>
+ USB 케이블을 분리한 뒤 배터리 스위치를 끄세요.</li>
+ <li><strong>업데이트 모드로 들어가세요.</strong>
+ <kbd>Esc</kbd>를 먼저 누르고, 누른 상태로 USB 케이블을 연결하세요. 제조사 도구에서 키보드가 인식되면 키를 놓으세요.</li>
+ <li><strong>펌웨어를 설치하세요.</strong>
+ 제조사 도구에서 <code>neo65_core_plus_v1.0.5_irochi.bin</code>을 선택하고 업데이트를 시작하세요. 완료 메시지가 나올 때까지 기다리세요.</li>
+ <li><strong>키보드를 다시 연결하고 키 입력을 확인하세요.</strong>
+ 무선으로 사용하려면 배터리 스위치를 켜세요.
+ <small><b>설정 복원(선택)</b> · 기존 키 배열과 매크로를 사용하려면 VIA의 <b>Save + Load</b>에서 2단계에 저장한 파일을 불러오세요.</small>
+ <small>VIA가 키보드를 인식하지 못하면 <b>Design</b>에서 <code>neo65_core_plus_irochi_definition.json</code>을 먼저 불러오세요.</small></li>
+</ol>
+
+<h2>포함된 파일</h2>
+<ul>
+ <li><strong>펌웨어</strong> · 키보드에 설치하는 BIN 파일입니다. 제조사 업데이트 도구는 포함되지 않습니다.</li>
+ <li><strong>VIA 키보드 정의</strong> · 키보드 인식용 JSON 파일입니다. 개인 설정은 포함되지 않습니다.</li>
+</ul>
+</main>
+</body>
+</html>

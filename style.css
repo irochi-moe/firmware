@@ -11,4 +11,4 @@ h2{font-size:1.15rem;line-height:1.45;letter-spacing:-.02em}
 p{color:var(--muted);font-size:.9rem;margin-top:.2rem}
 nav{display:flex;gap:1.4rem}
 nav a{padding:.55rem 0}
-@media(max-width:24rem){nav{width:100%}}
+@media(max-width:30rem){nav{width:100%}}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beelink EQ14 개선 BIOS 정보 · 다운로드 · V3 · TWEQF005-MOE3</title>
+<style>
+:root{color-scheme:light dark;--muted:light-dark(#565e69,#b3bbc5);--line:light-dark(#dfe3e8,#3a4048);--accent:light-dark(#00675f,#78dfcb)}
+body{max-width:40rem;margin:0 auto;padding:clamp(2rem,7vw,4rem) 1.25rem 3rem;background:light-dark(#fff,#17191c);color:light-dark(#1c2229,#edf0f4);font:1rem/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+h1,h2,p{margin:0}
+h1{margin:.35rem 0 .75rem;font-size:clamp(1.65rem,5vw,2.1rem);line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
+h2{margin:2rem 0 .65rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:1.25rem}
+ul,ol{margin:0;padding-left:1.3rem}
+ol li{margin:.95rem 0;padding-left:.25rem}
+ol strong{display:block}
+ol li::marker{font-weight:650}
+li{margin:.55rem 0}
+li::marker,.version{color:var(--accent)}
+.version{font-weight:650;font-size:.95rem}
+.note{margin-top:1.5rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:light-dark(#f0f8f6,#1c2d2b)}
+.note strong{display:block}
+aside{color:var(--muted);font-size:.95rem}
+aside h2{font-size:1.05rem}
+small{display:block;margin-top:.2rem;color:var(--muted);font-size:.92rem}
+kbd,code{font:600 .92em system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:1.2rem 0 1rem;font-size:.94rem}
+nav a{padding:.25rem 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent);border-color:currentColor}
+nav a[aria-current]{font-weight:700}
+a{color:var(--accent);text-underline-offset:.2em}
+.download{display:inline-block;margin:1.6rem 0 .6rem;padding:.6rem 1rem;background:var(--accent);color:light-dark(white,#10231e);text-decoration:none;border-radius:.35rem;font-weight:650}
+.download:hover{text-decoration:underline}
+.hash{display:block;margin-top:.65rem;font: .85rem/1.6 monospace;overflow-wrap:anywhere}
+details{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
+summary{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <p class="version">V3 · TWEQF005-MOE3</p>
+ <h1>Beelink EQ14 개선 BIOS 정보</h1>
+ <p>Intel N150 · 기본 BIOS TWEQF005 기준</p>
+<nav aria-label="문서 선택">
+ <a href="CHANGES.html">요약</a>
+ <a href="CHANGES_DETAIL.html">상세</a>
+ <a href="DOWNLOAD.html" aria-current="page">다운로드</a>
+ <a style="margin-left:auto" href="../index.html">기기 목록</a>
+</nav>
+</header>
+
+<div class="note">
+ <strong>USB로 부팅하면 BIOS 업데이트가 자동으로 시작됩니다.</strong>
+ 모델과 BIOS 버전을 확인하고, 완료 안내가 나올 때까지 전원을 끄거나 USB를 빼지 마세요.
+</div>
+<a class="download" href="beelink_eq14_v3_irochi.zip" download>ZIP 다운로드 · 5.25 MB</a>
+<small>beelink_eq14_v3_irochi.zip</small>
+<details>
+ <summary>파일 검증용 SHA-256</summary>
+ <code class="hash">21c0371a77cb384f53f8cb964fe32a9ecc502bbb1bbe2876816254d3d8556d19</code>
+ <a href="beelink_eq14_v3_irochi.zip.sha256" download>체크섬 저장</a>
+</details>
+
+<h2>플래싱 방법 · USB 부팅</h2>
+<ol>
+ <li><strong>기기와 복구 수단을 확인하세요.</strong>
+ Intel N150을 탑재한 EQ14와 기본 BIOS <code>TWEQF005</code> 기준입니다. BIOS 설정을 기록하고 이 기기의 원본 칩 백업과 SPI 롬라이터를 준비하세요. Intel Boot Guard 호환 여부가 불확실하면 진행하지 마세요.</li>
+ <li><strong>부팅용 USB를 준비하세요.</strong>
+ ZIP을 풀고 내용물 전체를 FAT32 USB의 최상위 폴더에 복사하세요. USB를 열었을 때 <code>EFI</code> 폴더와 <code>MOE3.ROM</code>, <code>AfuEfix64.efi</code>가 바로 보여야 합니다.</li>
+ <li><strong>보안 설정을 확인하세요.</strong>
+ BitLocker를 사용한다면 복구 키를 확보하고 <a href="https://learn.microsoft.com/ko-kr/troubleshoot/windows-client/windows-security/suspend-bitlocker-protection-non-microsoft-updates">보호를 일시 중단</a>하세요. BIOS 설정에서 <b>Secure Boot</b>와 <b>BIOS Lock</b>을 일시적으로 끄고 저장하세요.</li>
+ <li><strong>준비한 USB로 부팅하세요.</strong>
+ 부팅 메뉴에서 해당 USB의 UEFI 항목을 선택하세요. <code>Startup.nsh</code>가 자동으로 실행되어 BIOS를 업데이트합니다. 별도로 명령을 입력할 필요는 없습니다.</li>
+ <li><strong>완료 메시지를 확인하고 재시작하세요.</strong>
+ <code>Update finished</code>가 표시되면 USB를 뽑고 아무 키나 누르세요.
+ <small><code>AFU failed</code>가 표시되면 여기서 멈추세요. 오류 코드를 기록하고 원인을 확인하기 전에는 재시작하거나 다시 쓰지 마세요.</small></li>
+ <li><strong>버전과 보안 설정을 확인하세요.</strong>
+ BIOS 설정에서 버전이 <code>TWEQF005-MOE3</code>인지 확인하세요. BIOS Lock이 다시 켜졌는지 확인하고 Secure Boot 키와 설정을 점검한 뒤 기존 보호 상태로 복원하세요. 운영체제가 정상적으로 부팅되면 일시 중단한 BitLocker 보호를 다시 시작하세요.</li>
+</ol>
+
+<h2>포함된 파일</h2>
+<ul>
+ <li><strong>BIOS 이미지</strong> · MOE3.ROM은 BIOS 영역만 포함합니다. Intel ME 펌웨어와 기기별 전체 백업은 포함하지 않습니다.</li>
+ <li><strong>USB 부팅용 도구</strong> · UEFI 셸과 AFU, 자동 실행 스크립트가 들어 있습니다.</li>
+ <li><strong>Windows용 도구</strong> · WinFlash.bat, AFUWINx64.exe, amigendrv64.sys가 들어 있습니다.</li>
+</ul>
+</main>
+</body>
+</html>
