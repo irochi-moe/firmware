@@ -14,8 +14,6 @@ ul{margin:0;padding-left:1.2rem}
 li{margin:.55rem 0}
 li::marker,.version{color:var(--accent)}
 .version{font-weight:650;font-size:.95rem}
-.note{margin-top:1.5rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:light-dark(#f0f8f6,#1c2d2b)}
-.note strong{display:block}
 aside{color:var(--muted);font-size:.95rem}
 aside h2{font-size:1.05rem}
 small{display:block;margin-top:.2rem;color:var(--muted);font-size:.92rem}
@@ -40,11 +38,6 @@ nav a[aria-current]{font-weight:700}
 </nav>
 </header>
 
-<div class="note">
- <strong>이 버전으로 업데이트하면 VIA 키 배열이 초기화됩니다.</strong>
- 기존 설정을 유지하려면 업데이트 전에 VIA에서 키 배열과 매크로를 백업하고, 업데이트 후 Save + Load에서 복원하세요.
-</div>
-
 <h2>주요 변경 사항</h2>
 <ul>
  <li><strong>채터링(중복 입력)</strong> · 첫 입력은 바로 전달하고, 스위치 접점이 떨려 같은 키가 여러 번 입력되는 현상을 줄였습니다.</li>
@@ -58,6 +51,7 @@ nav a[aria-current]{font-weight:700}
 <aside>
 <h2>사용 시 참고 사항</h2>
 <ul>
+ <li>업데이트하면 VIA 키 배열이 초기화됩니다. 기존 설정을 유지하려면 미리 백업하세요.</li>
  <li>같은 글자 키를 뗀 뒤 25ms(0.025초) 안에 다시 누르면 한 번만 입력될 수 있습니다.</li>
  <li>무선에서는 글자 누락을 줄이기 위해 매크로가 조금 느리게 실행됩니다.</li>
  <li>VIA에서 키 배열 변경과 일반 키 테스트는 가능합니다. 매트릭스 테스트는 지원하지 않습니다.</li>

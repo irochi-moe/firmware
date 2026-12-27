@@ -50,8 +50,8 @@ summary{cursor:pointer}
 </header>
 
 <div class="note">
- <strong>USB로 부팅하면 BIOS 업데이트가 자동으로 시작됩니다.</strong>
- 모델과 BIOS 버전을 확인하고, 완료 안내가 나올 때까지 전원을 끄거나 USB를 빼지 마세요.
+ <strong>업데이트용 USB로 부팅하면 BIOS 설치가 자동으로 시작됩니다.</strong>
+ 모델과 BIOS 버전을 먼저 확인하세요. 완료 메시지가 나올 때까지 전원을 끄거나 USB를 빼지 마세요.
 </div>
 <a class="download" href="beelink_eq14_v3_irochi.zip" download>ZIP 다운로드 · 5.25 MB</a>
 <small>beelink_eq14_v3_irochi.zip</small>
@@ -64,7 +64,8 @@ summary{cursor:pointer}
 <h2>플래싱 방법 · USB 부팅</h2>
 <ol>
  <li><strong>기기와 복구 수단을 확인하세요.</strong>
- Intel N150을 탑재한 EQ14와 기본 BIOS <code>TWEQF005</code> 기준입니다. BIOS 설정을 기록하고 이 기기의 원본 칩 백업과 SPI 롬라이터를 준비하세요. Intel Boot Guard 호환 여부가 불확실하면 진행하지 마세요.</li>
+ EQ14(Intel N150)와 기본 BIOS <code>TWEQF005</code>용입니다. 모델이나 버전이 다르거나 Intel Boot Guard 호환 여부가 불확실하면 진행하지 마세요.
+ <small>업데이트하면 BIOS 설정이 기본값으로 돌아갑니다. 현재 설정을 기록하고 기기의 원본 칩 백업과 SPI 롬라이터를 준비하세요.</small></li>
  <li><strong>부팅용 USB를 준비하세요.</strong>
  ZIP을 풀고 내용물 전체를 FAT32 USB의 최상위 폴더에 복사하세요. USB를 열었을 때 <code>EFI</code> 폴더와 <code>MOE3.ROM</code>, <code>AfuEfix64.efi</code>가 바로 보여야 합니다.</li>
  <li><strong>보안 설정을 확인하세요.</strong>

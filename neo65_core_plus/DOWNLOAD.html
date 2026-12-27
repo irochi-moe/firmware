@@ -50,8 +50,8 @@ summary{cursor:pointer}
 </header>
 
 <div class="note">
- <strong>이 버전으로 업데이트하면 VIA 키 배열이 초기화됩니다.</strong>
- 키 배열과 매크로의 백업·복원은 선택 사항입니다. 업데이트 중에는 USB 케이블을 분리하지 마세요.
+ <strong>업데이트하면 VIA 키 배열이 초기화됩니다.</strong>
+ 기존 설정이 필요하면 미리 백업하세요. 키보드가 다시 인식될 때까지 USB 케이블을 뽑지 마세요.
 </div>
 <a class="download" href="neo65_core_plus_v1.0.5_irochi.zip" download>ZIP 다운로드 · 34.9 KB</a>
 <small>neo65_core_plus_v1.0.5_irochi.zip</small>
@@ -61,27 +61,28 @@ summary{cursor:pointer}
  <a href="neo65_core_plus_v1.0.5_irochi.zip.sha256" download>체크섬 저장</a>
 </details>
 
-<h2>플래싱 방법 · USB 연결</h2>
+<h2>플래싱 방법 · USB 드라이브</h2>
 <ol>
- <li><strong>모델과 파일을 확인하세요.</strong>
- Neo65 Core Plus용 ZIP을 풀고 제조사 업데이트 도구를 별도로 준비하세요.</li>
+ <li><strong>펌웨어 파일을 준비하세요.</strong>
+ Neo65 Core Plus용 ZIP을 풀고 <code>neo65_core_plus_v1.0.5_irochi.bin</code> 파일을 확인하세요. 별도 프로그램은 필요하지 않습니다.</li>
  <li><strong>키 배열과 매크로 백업(선택)</strong>
- 기존 설정을 유지하려면 VIA의 <b>Save + Load</b>에서 현재 설정을 저장하세요. 기본 배열을 사용할 경우 이 단계를 건너뛰세요.</li>
+ VIA의 <b>Save + Load</b>에서 현재 설정을 저장하세요. 기본 배열을 사용할 경우 이 단계를 건너뛰세요.</li>
  <li><strong>키보드 전원을 완전히 끄세요.</strong>
  USB 케이블을 분리한 뒤 배터리 스위치를 끄세요.</li>
  <li><strong>업데이트 모드로 들어가세요.</strong>
- <kbd>Esc</kbd>를 먼저 누르고, 누른 상태로 USB 케이블을 연결하세요. 제조사 도구에서 키보드가 인식되면 키를 놓으세요.</li>
- <li><strong>펌웨어를 설치하세요.</strong>
- 제조사 도구에서 <code>neo65_core_plus_v1.0.5_irochi.bin</code>을 선택하고 업데이트를 시작하세요. 완료 메시지가 나올 때까지 기다리세요.</li>
- <li><strong>키보드를 다시 연결하고 키 입력을 확인하세요.</strong>
- 무선으로 사용하려면 배터리 스위치를 켜세요.
- <small><b>설정 복원(선택)</b> · 기존 키 배열과 매크로를 사용하려면 VIA의 <b>Save + Load</b>에서 2단계에 저장한 파일을 불러오세요.</small>
+ <kbd>Esc</kbd>를 누른 채 키보드에 USB 케이블을 연결하세요. 컴퓨터에 새 USB 드라이브가 나타나면 <kbd>Esc</kbd>에서 손을 떼세요.</li>
+ <li><strong>USB 드라이브에 BIN 파일을 복사하세요.</strong>
+ 새로 나타난 드라이브를 열고 1단계에서 준비한 <code>.bin</code> 파일만 복사하세요. 잠시 후 업데이트가 자동으로 시작됩니다.
+ <small>파일 복사가 끝나도 드라이브를 직접 꺼내지 마세요.</small></li>
+ <li><strong>키보드가 다시 인식될 때까지 기다리세요.</strong>
+ 업데이트가 끝나면 USB 드라이브가 자동으로 사라지고 키보드가 다시 인식됩니다. 키 입력을 확인한 뒤 무선으로 사용하려면 배터리 스위치를 켜세요.
+ <small><b>설정 복원(선택)</b> · 기존 설정을 사용하려면 VIA의 <b>Save + Load</b>에서 2단계에 저장한 파일을 불러오세요.</small>
  <small>VIA가 키보드를 인식하지 못하면 <b>Design</b>에서 <code>neo65_core_plus_irochi_definition.json</code>을 먼저 불러오세요.</small></li>
 </ol>
 
 <h2>포함된 파일</h2>
 <ul>
- <li><strong>펌웨어</strong> · 키보드에 설치하는 BIN 파일입니다. 제조사 업데이트 도구는 포함되지 않습니다.</li>
+ <li><strong>펌웨어</strong> · 업데이트 모드에서 USB 드라이브에 복사하는 BIN 파일입니다.</li>
  <li><strong>VIA 키보드 정의</strong> · 키보드 인식용 JSON 파일입니다. 개인 설정은 포함되지 않습니다.</li>
 </ul>
 </main>

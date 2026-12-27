@@ -14,8 +14,6 @@ ul{margin:0;padding-left:1.2rem}
 li{margin:.55rem 0}
 li::marker,.version{color:var(--accent)}
 .version{font-weight:650;font-size:.95rem}
-.note{margin-top:1.5rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:light-dark(#f0f8f6,#1c2d2b)}
-.note strong{display:block}
 aside{color:var(--muted);font-size:.95rem}
 aside h2{font-size:1.05rem}
 small{display:block;margin-top:.2rem;color:var(--muted);font-size:.92rem}
@@ -40,11 +38,6 @@ nav a[aria-current]{font-weight:700}
 </nav>
 </header>
 
-<div class="note">
- <strong>업데이트 전에 기기 모델과 BIOS 버전을 확인하고 설정을 기록하세요.</strong>
- 다른 모델이나 BIOS 버전에 설치하면 부팅되지 않을 수 있습니다. 업데이트 후에는 설정이 기본값으로 돌아가므로 필요한 항목을 다시 확인하세요.
-</div>
-
 <h2>주요 변경 사항</h2>
 <ul>
  <li><strong>보안</strong> · 보안 부팅(Secure Boot)을 기본으로 켜고 시험용 키를 교체했습니다. 절전 모드에서 깨어난 뒤에도 BIOS 쓰기 잠금을 유지합니다.</li>
@@ -58,6 +51,7 @@ nav a[aria-current]{font-weight:700}
 <aside>
 <h2>사용 시 참고 사항</h2>
 <ul>
+ <li>업데이트하면 BIOS 설정이 기본값으로 돌아갑니다. 변경해 둔 설정은 미리 기록하세요.</li>
  <li>기본 플랫폼 키(PK)는 Irochi의 키입니다. AFU로 업데이트하면 기존 설정과 키가 남을 수 있으니 보안 부팅 상태와 등록된 키를 확인하세요.</li>
  <li>BIOS를 다시 업데이트하려면 BIOS 설정에서 쓰기 잠금(BIOS Lock)을 해제해야 합니다.</li>
  <li>4K 영상이 끊기면 내장 그래픽 터보를 다시 켜 보세요.</li>
