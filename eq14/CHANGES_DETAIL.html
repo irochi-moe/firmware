@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beelink EQ14 개선 BIOS 정보 · 상세 · V3 · TWEQF005-MOE3</title>
+<style>
+:root{color-scheme:light dark;--muted:light-dark(#565e69,#b3bbc5);--line:light-dark(#dfe3e8,#3a4048);--accent:light-dark(#00675f,#78dfcb)}
+body{max-width:40rem;margin:0 auto;padding:clamp(2rem,7vw,4rem) 1.25rem 3rem;background:light-dark(#fff,#17191c);color:light-dark(#1c2229,#edf0f4);font:1rem/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+h1,h2,p{margin:0}
+h1{margin:.35rem 0 .75rem;font-size:clamp(1.65rem,5vw,2.1rem);line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
+h2{margin:2rem 0 .65rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:1.25rem}
+ul{margin:0;padding-left:1.2rem}
+li{margin:.55rem 0}
+li::marker,.version{color:var(--accent)}
+.version{font-weight:650;font-size:.95rem}
+.note{margin-top:1.5rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:light-dark(#f0f8f6,#1c2d2b)}
+.note strong{display:block}
+aside{color:var(--muted);font-size:.95rem}
+aside h2{font-size:1.05rem}
+small{display:block;margin-top:.2rem;color:var(--muted);font-size:.92rem}
+kbd,code{font:600 .92em system-ui,sans-serif}
+nav{display:flex;gap:1.2rem;margin:1.2rem 0 1rem;font-size:.94rem}
+nav a{padding:.25rem 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent);border-color:currentColor}
+nav a[aria-current]{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <p class="version">V3 · TWEQF005-MOE3</p>
+ <h1>Beelink EQ14 개선 BIOS 정보</h1>
+ <p>Intel N150 모델의 기본 BIOS(TWEQF005)를 기준으로 보안과 부팅 동작을 개선하고, 팬 속도와 절전 설정을 조정했습니다.</p>
+<nav aria-label="문서 선택">
+ <a href="CHANGES.html">요약</a>
+ <a href="CHANGES_DETAIL.html" aria-current="page">상세</a>
+ <a style="margin-left:auto" href="../index.html">기기 목록</a>
+</nav>
+</header>
+
+<div class="note">
+ <strong>업데이트 전에 기기 모델과 BIOS 버전을 확인하고 설정을 기록하세요.</strong>
+ 다른 모델이나 BIOS 버전에 설치하면 부팅되지 않을 수 있습니다. 업데이트 후에는 설정이 기본값으로 돌아가므로 필요한 항목을 다시 확인하세요.
+</div>
+
+<h2>보안 부팅과 BIOS 보호</h2>
+<ul>
+ <li><strong>보안 부팅(Secure Boot)</strong> · 기본값을 꺼짐에서 켜짐으로 바꾸고, 외부에 유출된 시험용 플랫폼 키(PK)를 Irochi의 키로 교체했습니다.
+  <small>AFU로 업데이트하면 이전 설정과 키가 남을 수 있습니다. 기본 BIOS에서 업데이트했다면 보안 부팅이 꺼져 있거나 시험용 키가 남아 있을 수 있습니다. 키는 BIOS 설정의 Key Management에서 확인하거나 바꿀 수 있습니다.</small></li>
+ <li><strong>부팅 차단 목록(dbx)</strong> · 기본 차단 항목을 245개에서 443개로 늘렸습니다. Windows 부팅에 필요한 인증서는 유지했습니다.</li>
+ <li><strong>BIOS 쓰기 잠금(BIOS Lock)</strong> · 절전 모드에서 깨어난 뒤에도 잠금을 유지합니다. 잠금이 켜져 있으면 운영체제가 관리 기능을 통해 BIOS 설정을 변경할 수 없도록 했습니다.
+  <small>BIOS를 다시 업데이트하려면 BIOS 설정에서 직접 잠금을 해제해야 합니다.</small></li>
+ <li><strong>V3 보안 수정</strong> · 운영체제에서 쓰기 잠금을 해제할 수 있던 문제와 업데이트 모듈이 요청을 거부한 뒤에도 메모리를 변경하던 문제를 고쳤습니다.</li>
+ <li><strong>마이크로코드와 모듈</strong> · CPU 마이크로코드를 <code>0x1A</code>에서 <code>0x21</code>로 업데이트하고, 사용하지 않는 업데이트 모듈을 제거했습니다.</li>
+</ul>
+
+<h2>BIOS 설정 메뉴와 부팅</h2>
+<ul>
+ <li><strong>메뉴 구성</strong> · 사용하지 않거나 잘못 변경하면 문제가 생길 수 있는 설정을 숨겨 표시 항목을 352개에서 38개로 줄였습니다. 관련 항목을 묶고 이름과 도움말을 정리했습니다.</li>
+ <li><strong>버전 표시</strong> · 설정 화면 제목은 <strong>Beelink EQ14 Setup</strong>, BIOS 버전은 <strong>TWEQF005-MOE3</strong>로 표시됩니다.</li>
+ <li><strong>UEFI 부팅</strong> · 레거시 부팅(CSM)을 기본으로 끄고 내장 UEFI Shell을 제거했습니다.</li>
+ <li><strong>부팅 순서</strong> · 운영체제가 지정한 부팅 순서를 유지합니다. Linux 부팅 때마다 ‘Boot Option Restored’ 창이 뜨던 문제를 고쳤습니다.</li>
+ <li><strong>네트워크 부팅</strong> · 보안 취약점(CVE-2023-45230)이 있는 IPv6 네트워크 부팅을 제거했습니다. IPv4 네트워크 부팅(PXE, HTTP)은 유지합니다.</li>
+</ul>
+
+<h2>팬과 온도</h2>
+<ul>
+ <li><strong>팬 속도</strong> · 팬이 최대 속도에 도달하는 온도를 90°C에서 75°C로 낮췄습니다. 팬 온도 설정에는 128 이상의 값을 입력할 수 없습니다.</li>
+ <li><strong>온도와 전압</strong> · BIOS 설정에서 CPU 온도가 실제보다 6°C 낮게 표시되고 3.3V 전압이 4.2V로 표시되던 문제를 고쳤습니다.</li>
+ <li><strong>센서 정보</strong> · 실제로 없는 팬 5개와 온도 센서 1개를 운영체제에 전달하던 문제를 고쳤습니다.
+  <small>HWiNFO처럼 센서 칩을 직접 읽는 프로그램은 일부 전압이나 온도를 잘못 표시할 수 있습니다. 이때는 BIOS의 Hardware Monitor에서 확인하세요. 온도 1은 CPU, 온도 2는 메인보드입니다.</small></li>
+</ul>
+
+<h2>절전과 장치 정보</h2>
+<ul>
+ <li><strong>장치 절전</strong> · SSD와 유선 네트워크 포트의 절전 기능(ASPM)을 켰습니다. 두 번째 M.2 슬롯에도 적용됩니다.</li>
+ <li><strong>내장 그래픽</strong> · 전력 소모를 줄이기 위해 내장 그래픽 터보를 기본으로 껐습니다. 4K 영상이 끊기면 BIOS 설정의 <strong>Chipset → Graphics Configuration</strong>에서 다시 켜 보세요.</li>
+ <li><strong>네트워크 드라이버</strong> · Realtek 네트워크용 UEFI 드라이버를 2021년 버전에서 2.081로 업데이트했습니다.</li>
+ <li><strong>장치 유형</strong> · 비어 있던 장치 정보를 채우고 운영체제가 EQ14를 데스크톱으로 인식하도록 수정했습니다.</li>
+</ul>
+
+<h2>업데이트와 복구</h2>
+<ul>
+ <li><strong>설정 초기화</strong> · 업데이트 후 BIOS 설정은 기본값으로 돌아갑니다. 일련번호와 부팅 항목은 유지됩니다.</li>
+ <li><strong>Intel ME 펌웨어</strong> · BIOS 이미지에는 Intel ME 펌웨어가 포함되지 않습니다. 16.50.12.1465에서 16.50.22.1710으로의 업데이트는 별도 작업입니다.</li>
+ <li><strong>원본 복구</strong> · 원본 덤프로 복구하면 보안 부팅의 플랫폼 키도 기존 시험용 키로 돌아갑니다.</li>
+</ul>
+</main>
+</body>
+</html>

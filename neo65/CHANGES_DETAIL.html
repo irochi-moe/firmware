@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neo65 Core Plus 개선 펌웨어 정보 · 상세 · v1.0.5-irochi</title>
+<style>
+:root{color-scheme:light dark;--muted:light-dark(#565e69,#b3bbc5);--line:light-dark(#dfe3e8,#3a4048);--accent:light-dark(#00675f,#78dfcb)}
+body{max-width:40rem;margin:0 auto;padding:clamp(2rem,7vw,4rem) 1.25rem 3rem;background:light-dark(#fff,#17191c);color:light-dark(#1c2229,#edf0f4);font:1rem/1.7 system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+h1,h2,p{margin:0}
+h1{margin:.35rem 0 .75rem;font-size:clamp(1.65rem,5vw,2.1rem);line-height:1.3;letter-spacing:-.035em;text-wrap:balance}
+h2{margin:2rem 0 .65rem;padding-top:1.5rem;border-top:1px solid var(--line);font-size:1.25rem}
+ul{margin:0;padding-left:1.2rem}
+li{margin:.55rem 0}
+li::marker,.version{color:var(--accent)}
+.version{font-weight:650;font-size:.95rem}
+.note{margin-top:1.5rem;padding:.85rem 1rem;border-left:3px solid var(--accent);background:light-dark(#f0f8f6,#1c2d2b)}
+.note strong{display:block}
+aside{color:var(--muted);font-size:.95rem}
+aside h2{font-size:1.05rem}
+small{display:block;margin-top:.2rem;color:var(--muted);font-size:.92rem}
+kbd,code{font:600 .92em system-ui,sans-serif}
+nav{display:flex;gap:1.2rem;margin:1.2rem 0 1rem;font-size:.94rem}
+nav a{padding:.25rem 0;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--accent);border-color:currentColor}
+nav a[aria-current]{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <p class="version">v1.0.5-irochi</p>
+ <h1>Neo65 Core Plus 개선 펌웨어 정보</h1>
+ <p>기본 펌웨어에서 발생하던 채터링(중복 입력)을 줄이고, 무선 연결과 절전 복귀 시 키 입력을 개선했습니다.</p>
+<nav aria-label="문서 선택">
+ <a href="CHANGES.html">요약</a>
+ <a href="CHANGES_DETAIL.html" aria-current="page">상세</a>
+ <a style="margin-left:auto" href="../index.html">기기 목록</a>
+</nav>
+</header>
+
+<div class="note">
+ <strong>업데이트 전에 VIA에서 키 배열과 매크로를 백업하세요.</strong>
+ 처음 설치하면 설정이 초기화됩니다. 업데이트 후 VIA의 Save + Load에서 저장한 파일을 불러오세요.
+</div>
+
+<h2>키 입력과 매크로</h2>
+<ul>
+ <li><strong>채터링(중복 입력)</strong> · 첫 입력은 바로 전달하고, 스위치 접점이 떨려 같은 키가 여러 번 입력되는 현상을 줄였습니다.
+  <small>같은 글자 키를 뗀 뒤 25ms(0.025초) 안에 다시 누르면 한 번만 입력될 수 있습니다.</small></li>
+ <li><strong>길게 누르기</strong> · 접점이 불안정한 키를 기억해, 계속 누르고 있어도 입력이 끊기는 현상을 줄였습니다.
+  <small>처음에는 입력이 0.5초 이상 끊길 수 있습니다. 이후에는 키를 뗀 신호가 약 20ms 늦게 전달되며, 떨림 없이 100번 누르면 원래대로 돌아옵니다.</small></li>
+ <li><strong>무선 매크로</strong> · 블루투스에서 긴 매크로를 실행할 때 글자가 빠지던 문제를 고쳤습니다. 무선에서는 한 글자에 약 20ms가 걸립니다. USB에서는 기존 속도를 유지합니다.</li>
+ <li><strong>동시 입력(NKRO)</strong> · Windows 모드에서 무제한 동시 입력(NKRO)을 적용하는 시점을 일곱 번째 키에서 첫 키로 앞당겼습니다.
+  <small>구형 PC의 BIOS 화면이나 KVM 전환기에서 입력이 안 되면 VIA에서 빈 키에 <kbd>SIX_N</kbd>을 지정한 뒤 눌러 NKRO를 끌 수 있습니다.</small></li>
+</ul>
+
+<h2>절전 모드</h2>
+<ul>
+ <li><strong>첫 키 입력</strong> · USB 연결 시 키보드를 깨운 첫 키가 두 번 입력되던 문제를 고쳤습니다.</li>
+ <li><strong>키 배열과 잠금</strong> · 첫 입력부터 Mac 모드의 키 배열과 Windows 모드의 <kbd>Win</kbd> 키 잠금 설정을 각각 적용합니다.</li>
+ <li><strong>PC 깨우기</strong> · 키보드로 깨우기를 허용한 PC는 잠든 직후에도 키를 눌러 깨울 수 있습니다.</li>
+ <li><strong>USB 연결 해제</strong> · USB 모드에서 케이블을 뽑고 키보드를 깨워도 2초 지연 없이 입력을 받습니다.</li>
+ <li><strong>무선 절전</strong> · 무선 절전 전환에 실패해도 키보드가 멈추지 않고 입력을 받습니다.</li>
+</ul>
+
+<h2>무선 연결과 기기 전환</h2>
+<ul>
+ <li><strong>USB 전환</strong> · 무선 입력이 USB로도 전송되던 문제와 USB 전환 시 시간 보정이 꺼지던 문제를 고쳤습니다.</li>
+ <li><strong>자동 재연결</strong> · 무선 통신이 멈추면 5초 뒤 자동으로 재연결을 시도합니다.</li>
+ <li><strong>첫 글자 전송</strong> · 전원을 켜자마자 기기를 바꿔도 첫 글자가 새 기기로 전달됩니다.</li>
+ <li><strong>키 눌림 유지</strong> · 입력이 밀리거나 기기를 바꿀 때 손을 뗀 키가 계속 눌린 상태로 남는 현상을 줄였습니다.
+  <small>이전 기기에 키를 뗐다는 신호를 보내고, 약 200ms 안에 전송되지 않으면 그대로 전환합니다.</small></li>
+ <li><strong>페어링 재시도</strong> · 페어링 키를 3초간 눌렀을 때 무선 모듈이 바쁘면 요청을 다시 보냅니다. 절전 모드에 들어가면 대기 중인 요청을 취소합니다.</li>
+ <li><strong>채널 선택</strong> · 블루투스 채널 키 두 개를 함께 눌러도 페어링 중인 채널의 키를 뗄 때만 페어링이 취소됩니다.</li>
+</ul>
+
+<h2>배터리와 표시등</h2>
+<ul>
+ <li><strong>배터리 부족</strong> · 배터리가 약 22% 아래로 내려가도 Caps Lock 등 다른 표시등이 꺼지지 않습니다.</li>
+ <li><strong>잔량 표시</strong> · 충전 케이블을 뽑으면 배터리 잔량을 다시 측정합니다. 무선 재연결 중에도 잔량을 바로 표시합니다.</li>
+ <li><strong>Fn 표시등</strong> · VIA에서 <kbd>Fn</kbd>을 옮겨도 표시등이 켜집니다. 알림 표시등의 첫 깜빡임이 짧던 문제도 고쳤습니다.</li>
+ <li><strong>잔량 기록</strong> · 배터리 잔량 기록 간격을 1%에서 10%로 늘려 저장 장치의 마모를 줄였습니다.</li>
+</ul>
+
+<h2>VIA 설정과 저장</h2>
+<ul>
+ <li><strong>절전 복귀</strong> · PC가 절전에서 깨어난 뒤 VIA에서 처음 바꾼 설정이 제대로 적용됩니다.</li>
+ <li><strong>동시 입력 설정</strong> · <kbd>Alt</kbd>와 <kbd>Win</kbd>을 맞바꾸는 등 특수 기능을 사용해도 꺼 둔 NKRO가 다시 켜지지 않습니다.</li>
+ <li><strong>키 배열 복구</strong> · 저장 중 전원이 끊기면 불완전한 기록을 건너뛰고 남은 기록에서 키 배열을 복구합니다.
+  <small>데이터를 쓰거나 지우는 순간에 전원이 끊기면 일부 키가 바뀌거나 배열이 초기화될 수 있습니다.</small></li>
+ <li><strong>무선 연결 중 저장</strong> · 무선 모듈이 응답하지 않아도 설정을 저장합니다. 작업 중이라는 신호를 계속 보내는 동안에는 저장이 보류됩니다.</li>
+ <li><strong>데이터 보호</strong> · 너무 긴 USB 요청이나 VIA 명령, 손상된 설정값이 다른 데이터를 덮어쓰지 않도록 했습니다.</li>
+ <li><strong>키 테스트</strong> · VIA에서 키 배열 변경과 일반 키 테스트는 가능합니다. 키보드 그림에 누른 키를 표시하는 매트릭스 테스트는 지원하지 않습니다.</li>
+</ul>
+
+<h2>업데이트와 복구</h2>
+<ul>
+ <li><strong>업데이트 모드</strong> · 부팅 중에 멈추는 경우에도 <kbd>Esc</kbd>로 업데이트 모드에 들어갈 수 있습니다. 이때 키 배열과 설정을 유지합니다.
+  <small>전원을 켜기 전부터 <kbd>Esc</kbd>를 누르고 있어야 합니다. 전원을 켠 직후에 누르면 설정이 초기화될 수 있습니다.</small></li>
+ <li><strong>펌웨어 버전</strong> · QMK를 0.35.2로 업데이트하고 공장용 전파 시험 모드를 제거했습니다. USB와 VIA에서 버전을 조회할 수 있습니다. 파일명을 바꿔도 내부에 <strong>v1.0.5-irochi</strong>가 남습니다.</li>
+</ul>
+
+</main>
+</body>
+</html>
